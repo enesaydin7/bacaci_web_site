@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  price       Float?    // 0 veya null ise "Fiyat Sorunuz" olacak
+  imageUrl    String
+  category    String   @default("Genel")
+  createdAt   DateTime @default(now())
+}
+
+model SiteSettings {
+  id          String   @id @default("singleton")
+  heroTitle   String   @default("Profesyonel Baca ve Havalandırma Sistemleri")
+  heroSlogan  String   @default("Kaliteli malzeme, usta işçilikle hizmetinizdeyiz.")
+  aboutText   String
+  phone       String
+  email       String
+  address     String
+  mapsUrl     String // Not: SQLite String uzunluğunu otomatik ayarlar, PostgreSQL olsaydı @db.Text olurdu.
+}
+
+model Reference {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  imageUrl    String
+  createdAt   DateTime @default(now())
+}
